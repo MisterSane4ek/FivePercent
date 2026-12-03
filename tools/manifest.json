@@ -1,0 +1,267 @@
+[
+  {
+    "file": "engine.py",
+    "language": "Python",
+    "build": null,
+    "command": [
+      "python",
+      "{src}/engine.py"
+    ],
+    "benchmark": true,
+    "science": true
+  },
+  {
+    "file": "calc.c",
+    "language": "C",
+    "build": [
+      "gcc",
+      "-O2",
+      "{src}/calc.c",
+      "-o",
+      "{tmp}/calc",
+      "-lm"
+    ],
+    "command": [
+      "{tmp}/calc"
+    ],
+    "benchmark": true,
+    "science": true
+  },
+  {
+    "file": "calc.cpp",
+    "language": "C++",
+    "build": [
+      "g++",
+      "-O2",
+      "{src}/calc.cpp",
+      "-o",
+      "{tmp}/calc"
+    ],
+    "command": [
+      "{tmp}/calc"
+    ],
+    "benchmark": true,
+    "science": true
+  },
+  {
+    "file": "calc.cs",
+    "language": "C#",
+    "build": [
+      "csc",
+      "-nologo",
+      "-out:{tmp}/calc.exe",
+      "{src}/calc.cs"
+    ],
+    "command": [
+      "mono",
+      "{tmp}/calc.exe"
+    ],
+    "benchmark": true,
+    "science": true
+  },
+  {
+    "file": "calc.js",
+    "language": "JavaScript",
+    "build": null,
+    "command": [
+      "node",
+      "{src}/calc.js"
+    ],
+    "benchmark": true,
+    "science": true
+  },
+  {
+    "file": "calc.ts",
+    "language": "TypeScript",
+    "build": [
+      "tsc",
+      "--target",
+      "ES2020",
+      "--outDir",
+      "{tmp}",
+      "{src}/calc.ts"
+    ],
+    "command": [
+      "node",
+      "{tmp}/calc.js"
+    ],
+    "benchmark": true,
+    "science": true
+  },
+  {
+    "file": "index.html",
+    "language": "HTML",
+    "build": null,
+    "command": null,
+    "benchmark": false,
+    "science": false
+  },
+  {
+    "file": "style.css",
+    "language": "CSS",
+    "build": null,
+    "command": null,
+    "benchmark": false,
+    "science": false
+  },
+  {
+    "file": "calc.rs",
+    "language": "Rust",
+    "build": [
+      "rustc",
+      "-O",
+      "{src}/calc.rs",
+      "-o",
+      "{tmp}/calc"
+    ],
+    "command": [
+      "{tmp}/calc"
+    ],
+    "benchmark": true,
+    "science": true
+  },
+  {
+    "file": "calc.go",
+    "language": "Go",
+    "build": [
+      "go",
+      "build",
+      "-o",
+      "{tmp}/calc",
+      "{src}/calc.go"
+    ],
+    "command": [
+      "{tmp}/calc"
+    ],
+    "benchmark": true,
+    "science": true
+  },
+  {
+    "file": "Calc.java",
+    "language": "Java",
+    "build": [
+      "javac",
+      "-d",
+      "{tmp}",
+      "{src}/Calc.java"
+    ],
+    "command": [
+      "java",
+      "-cp",
+      "{tmp}",
+      "Calc"
+    ],
+    "benchmark": true,
+    "science": true
+  },
+  {
+    "file": "Calc.kt",
+    "language": "Kotlin",
+    "build": [
+      "kotlinc",
+      "{src}/Calc.kt",
+      "-include-runtime",
+      "-d",
+      "{tmp}/calc.jar"
+    ],
+    "command": [
+      "java",
+      "-jar",
+      "{tmp}/calc.jar"
+    ],
+    "benchmark": true,
+    "science": true
+  },
+  {
+    "file": "calc.lua",
+    "language": "Lua",
+    "build": null,
+    "command": [
+      "lua",
+      "{src}/calc.lua"
+    ],
+    "benchmark": true,
+    "science": true
+  },
+  {
+    "file": "calc.rb",
+    "language": "Ruby",
+    "build": null,
+    "command": [
+      "ruby",
+      "{src}/calc.rb"
+    ],
+    "benchmark": true,
+    "science": true
+  },
+  {
+    "file": "calc.php",
+    "language": "PHP",
+    "build": null,
+    "command": [
+      "php",
+      "{src}/calc.php"
+    ],
+    "benchmark": true,
+    "science": true
+  },
+  {
+    "file": "calc.sh",
+    "language": "Shell",
+    "build": null,
+    "command": [
+      "bash",
+      "{src}/calc.sh"
+    ],
+    "benchmark": true,
+    "science": false
+  },
+  {
+    "file": "calc.pl",
+    "language": "Perl",
+    "build": null,
+    "command": [
+      "perl",
+      "{src}/calc.pl"
+    ],
+    "benchmark": true,
+    "science": true
+  },
+  {
+    "file": "calc.s",
+    "language": "Assembly",
+    "build": [
+      "gcc",
+      "-O2",
+      "{src}/calc.s",
+      "-o",
+      "{tmp}/calc"
+    ],
+    "command": [
+      "{tmp}/calc"
+    ],
+    "benchmark": true,
+    "science": false
+  },
+  {
+    "file": "calc.HC",
+    "language": "HolyC",
+    "build": null,
+    "command": null,
+    "benchmark": false,
+    "science": false
+  },
+  {
+    "file": "calc.ps1",
+    "language": "PowerShell",
+    "build": null,
+    "command": [
+      "pwsh",
+      "-NoProfile",
+      "-File",
+      "{src}/calc.ps1"
+    ],
+    "benchmark": true,
+    "science": false
+  }
+]

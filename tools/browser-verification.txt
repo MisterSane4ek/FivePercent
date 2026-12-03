@@ -1,0 +1,1 @@
+PASS: 6 UI calculations, benchmark, history, locale switch, four viewport widths, no JS page errors.

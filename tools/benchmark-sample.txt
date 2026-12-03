@@ -1,0 +1,21 @@
+1,000,000 iterations, median of 3 runs; process startup included; compilation excluded.
+Python       small call    647.698 ms | batch    780.781 ms | loop     95.231 ms | RSS    94.01 MiB | checksum OK
+C            small call      0.752 ms | batch      5.591 ms | loop        4.5 ms | RSS     0.62 MiB | checksum OK
+C++          small call      1.335 ms | batch      5.339 ms | loop      3.934 ms | RSS      1.5 MiB | checksum OK
+C#           SKIP (manual or missing toolchain)
+JavaScript   small call     24.927 ms | batch     30.190 ms | loop      5.351 ms | RSS    26.61 MiB | checksum OK
+TypeScript   small call     26.010 ms | batch     29.135 ms | loop      5.376 ms | RSS    26.86 MiB | checksum OK
+HTML         SKIP (manual or missing toolchain)
+CSS          SKIP (manual or missing toolchain)
+Rust         SKIP (manual or missing toolchain)
+Go           small call      0.944 ms | batch      5.683 ms | loop      4.779 ms | RSS     1.62 MiB | checksum OK
+Java         small call     33.057 ms | batch     44.216 ms | loop      5.442 ms | RSS    30.88 MiB | checksum OK
+Kotlin       small call     41.144 ms | batch     43.970 ms | loop      5.599 ms | RSS    32.99 MiB | checksum OK
+Lua          SKIP (manual or missing toolchain)
+Ruby         small call     49.340 ms | batch    111.752 ms | loop     58.252 ms | RSS     16.5 MiB | checksum OK
+PHP          small call     10.982 ms | batch     21.313 ms | loop     11.134 ms | RSS    10.73 MiB | checksum OK
+Shell        small call      1.514 ms | batch   2766.442 ms | loop       None ms | RSS     1.75 MiB | checksum OK
+Perl         small call     11.591 ms | batch     91.434 ms | loop     79.056 ms | RSS     5.38 MiB | checksum OK
+Assembly     small call      0.765 ms | batch      4.754 ms | loop       None ms | RSS      0.5 MiB | checksum OK
+HolyC        SKIP (manual or missing toolchain)
+PowerShell   SKIP (manual or missing toolchain)
