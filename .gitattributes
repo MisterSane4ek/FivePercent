@@ -1,7 +1,10 @@
-# Keep repository tooling and documentation out of the language-share experiment.
-** linguist-detectable=false
+# Exclude repository support files from the language-share experiment.
+* linguist-detectable=false
+tools/** linguist-detectable=false
+.github/** linguist-detectable=false
+native/** linguist-detectable=false
 
-# The 20 balanced source entries. Keep comment padding visible to Linguist.
+# Exactly 20 balanced source entries; keep their padding visible to Linguist.
 src/engine.py linguist-detectable=true linguist-generated=false linguist-language=Python
 src/calc.c linguist-detectable=true linguist-generated=false linguist-language=C
 src/calc.cpp linguist-detectable=true linguist-generated=false linguist-language=C++
