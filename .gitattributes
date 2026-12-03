@@ -1,0 +1,27 @@
+# Keep repository tooling and documentation out of the language-share experiment.
+** linguist-detectable=false
+
+# The 20 balanced source entries. Keep comment padding visible to Linguist.
+src/engine.py linguist-detectable=true linguist-generated=false linguist-language=Python
+src/calc.c linguist-detectable=true linguist-generated=false linguist-language=C
+src/calc.cpp linguist-detectable=true linguist-generated=false linguist-language=C++
+src/calc.cs linguist-detectable=true linguist-generated=false linguist-language=C#
+src/calc.js linguist-detectable=true linguist-generated=false linguist-language=JavaScript
+src/calc.ts linguist-detectable=true linguist-generated=false linguist-language=TypeScript
+src/index.html linguist-detectable=true linguist-generated=false linguist-language=HTML
+src/style.css linguist-detectable=true linguist-generated=false linguist-language=CSS
+src/calc.rs linguist-detectable=true linguist-generated=false linguist-language=Rust
+src/calc.go linguist-detectable=true linguist-generated=false linguist-language=Go
+src/Calc.java linguist-detectable=true linguist-generated=false linguist-language=Java
+src/Calc.kt linguist-detectable=true linguist-generated=false linguist-language=Kotlin
+src/calc.lua linguist-detectable=true linguist-generated=false linguist-language=Lua
+src/calc.rb linguist-detectable=true linguist-generated=false linguist-language=Ruby
+src/calc.php linguist-detectable=true linguist-generated=false linguist-language=PHP
+src/calc.sh linguist-detectable=true linguist-generated=false linguist-language=Shell
+src/calc.pl linguist-detectable=true linguist-generated=false linguist-language=Perl
+src/calc.s linguist-detectable=true linguist-generated=false linguist-language=Assembly
+src/calc.HC linguist-detectable=true linguist-generated=false linguist-language=HolyC
+src/calc.ps1 linguist-detectable=true linguist-generated=false linguist-language=PowerShell
+
+# Native C# application and tests complete the C# 16 KiB allocation.
+native/**/*.cs linguist-detectable=true linguist-generated=false linguist-language=C#

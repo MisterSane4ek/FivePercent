@@ -1,0 +1,84 @@
+name: Verify and refresh FivePercent source archive
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".gitattributes"
+      - "src/**"
+      - "native/**/*.cs"
+      - "tools/**"
+      - ".github/workflows/refresh-source-archive.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-publish-source:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[refresh-source-archive]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install GitHub Linguist
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config libicu-dev zlib1g-dev libcurl4-openssl-dev libssl-dev ruby-dev libgit2-dev
+          sudo gem install github-linguist --no-document
+
+      - name: Verify the exact GitHub language breakdown
+        run: |
+          python3 tools/verify.py
+          python3 tools/check_linguist.py
+
+      - name: Run scientific reference tests
+        run: python3 -m unittest tools/test_science.py
+
+      - name: Run available language engine checks
+        run: python3 tools/verify.py --run --science
+
+      - name: Build the clean source archive
+        run: |
+          mkdir -p dist
+          git archive --format=zip --prefix=FivePercent-0.1.0/ "$GITHUB_SHA" -o dist/FivePercent-0.1.0-Source.zip
+          sha256sum dist/FivePercent-0.1.0-Source.zip > dist/FivePercent-0.1.0-Source.zip.sha256
+
+      - name: Replace the source archive on the existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload v0.1.0 \
+            dist/FivePercent-0.1.0-Source.zip \
+            dist/FivePercent-0.1.0-Source.zip.sha256 \
+            --repo "$GITHUB_REPOSITORY" \
+            --clobber
+
+      - name: Update release notes with the refreshed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v0.1.0 --repo "$GITHUB_REPOSITORY" --json body --jq .body > dist/release-notes.md
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+
+          notes = Path("dist/release-notes.md")
+          body = notes.read_text(encoding="utf-8")
+          marker = "## Updated source archive"
+          if marker in body:
+              body = body.split(marker, 1)[0].rstrip()
+
+          commit = os.environ["GITHUB_SHA"]
+          body += (
+              "\n\n## Updated source archive\n\n"
+              f"- `FivePercent-0.1.0-Source.zip` — complete source from `main` at commit `{commit}`.\n"
+              "- `FivePercent-0.1.0-Source.zip.sha256` — SHA-256 checksum.\n"
+              "- Existing Windows, Linux, macOS and Android application binaries were left unchanged.\n"
+              "- GitHub's automatic source archives remain tied to the original `v0.1.0` tag; use the attached ZIP for the refreshed source tree.\n"
+          )
+          notes.write_text(body, encoding="utf-8")
+          PY
+          gh release edit v0.1.0 --repo "$GITHUB_REPOSITORY" --notes-file dist/release-notes.md
