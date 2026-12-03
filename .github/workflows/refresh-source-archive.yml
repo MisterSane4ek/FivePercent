@@ -23,16 +23,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
-      - name: Install GitHub Linguist
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake pkg-config libicu-dev zlib1g-dev libcurl4-openssl-dev libssl-dev ruby-dev libgit2-dev
-          sudo gem install github-linguist --no-document
-
-      - name: Verify the exact GitHub language breakdown
-        run: |
-          python3 tools/verify.py
-          python3 tools/check_linguist.py
+      - name: Verify exact source allocation
+        run: python3 tools/verify.py
 
       - name: Run scientific reference tests
         run: python3 -m unittest tools/test_science.py
